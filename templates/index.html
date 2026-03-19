@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>✿ Trading Bot 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:      #1a0516;
+  --card:    #250c20;
+  --card2:   #2e0f28;
+  --border:  rgba(244,114,182,0.18);
+  --border2: rgba(244,114,182,0.35);
+  --pink:    #f472b6;
+  --rose:    #fb7185;
+  --blush:   #fda4af;
+  --lavender:#d4b8f0;
+  --mint:    #86efac;
+  --gold:    #fcd34d;
+  --cream:   #fce7f3;
+  --muted:   rgba(253,164,175,0.4);
+  --text:    #fce7f3;
+  --dim:     rgba(253,164,175,0.6);
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(244,114,182,0.3);border-radius:2px}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  padding: 24px 20px 48px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── SAKURA BG CANVAS ── */
+#sakura{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ── BLOB BG ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(244,114,182,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 75%, rgba(212,184,240,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(251,113,133,0.04) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;}
+
+/* ── HEADER ── */
+.header{text-align:center;padding:8px 0 32px;}
+.logo-wrap{display:inline-flex;align-items:center;gap:12px;margin-bottom:6px;}
+.logo-icon{font-size:2rem;animation:spin 8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:700;
+  background:linear-gradient(120deg,var(--pink),var(--lavender),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 20px rgba(244,114,182,0.45));
+  letter-spacing:.02em;
+}
+.sub{
+  font-family:'DM Mono',monospace;
+  font-size:.7rem;color:var(--muted);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-top:4px;
+}
+
+/* ── STATUS PILLS ── */
+.status-bar{
+  display:flex;gap:8px;flex-wrap:wrap;
+  justify-content:center;margin-bottom:28px;
+}
+.status-pill{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;padding:7px 18px;border-radius:50px;
+  border:1px solid var(--border2);color:var(--dim);
+  letter-spacing:.12em;cursor:pointer;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  background:rgba(244,114,182,0.05);
+  backdrop-filter:blur(8px);
+  text-transform:uppercase;
+}
+.status-pill:hover{
+  border-color:var(--pink);color:var(--pink);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(244,114,182,0.2);
+}
+.status-pill.connected{
+  border-color:var(--mint);color:var(--mint);
+  box-shadow:0 0 14px rgba(134,239,172,0.25);
+}
+.status-pill.disconnected{border-color:var(--rose);color:var(--rose);}
+
+/* ── GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media(max-width:660px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:box-shadow .3s, border-color .3s;
+  animation:cardIn .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+.card:hover{
+  border-color:rgba(244,114,182,.35);
+  box-shadow:0 20px 60px rgba(244,114,182,.1);
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(20px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.12s}
+.card:nth-child(3){animation-delay:.18s}
+
+/* top shimmer line */
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--lavender),var(--pink),transparent);
+  opacity:.6;
+  animation:shimmer 4s linear infinite;
+  background-size:200% 100%;
+}
+@keyframes shimmer{to{background-position:200% 0;}}
+
+/* corner flourish */
+.card::after{
+  content:'✿';
+  position:absolute;bottom:12px;right:16px;
+  font-size:1.4rem;opacity:.07;
+  animation:spin 20s linear infinite reverse;
+}
+
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;
+  font-style:italic;
+  color:var(--pink);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+  letter-spacing:.02em;
+}
+.card-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(244,114,182,.3),transparent);
+}
+
+/* ── FORM FIELDS ── */
+.field{margin-bottom:14px;}
+.field label{
+  display:block;
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;color:var(--muted);
+  letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:7px;
+}
+.field input,.field select{
+  width:100%;
+  background:rgba(0,0,0,.25);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 15px;
+  font-family:'DM Mono',monospace;
+  font-size:.82rem;color:var(--text);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(244,114,182,.12);
+}
+.field select option{background:#250c20;}
+.field input::placeholder{color:var(--muted);}
+
+/* ── SIDE TOGGLE ── */
+.side-toggle{display:flex;gap:8px;}
+.side-btn{
+  flex:1;padding:11px;border-radius:12px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  font-size:.78rem;letter-spacing:.08em;
+  cursor:pointer;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+}
+.side-btn:hover{transform:translateY(-2px);}
+.side-btn.buy.active{
+  border-color:var(--mint);color:var(--mint);
+  background:rgba(134,239,172,.09);
+  box-shadow:0 0 16px rgba(134,239,172,.18);
+}
+.side-btn.sell.active{
+  border-color:var(--rose);color:var(--rose);
+  background:rgba(251,113,133,.09);
+  box-shadow:0 0 16px rgba(251,113,133,.18);
+}
+
+/* ── SUBMIT BTN ── */
+.submit-btn{
+  width:100%;padding:13px;margin-top:8px;
+  font-family:'Playfair Display',serif;
+  font-size:.92rem;font-weight:700;font-style:italic;
+  letter-spacing:.06em;
+  border-radius:14px;
+  border:1.5px solid var(--pink);
+  color:var(--pink);
+  background:rgba(244,114,182,.07);
+  cursor:pointer;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.submit-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(244,114,182,.15),rgba(212,184,240,.1));
+  opacity:0;transition:opacity .2s;
+}
+.submit-btn:hover{
+  transform:translateY(-2px) scale(1.01);
+  box-shadow:0 8px 28px rgba(244,114,182,.3);
+  border-color:var(--blush);
+}
+.submit-btn:hover::before{opacity:1;}
+.submit-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+
+/* ── RESULT BOX ── */
+.result-box{
+  margin-top:14px;padding:16px;border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.18);
+  font-family:'DM Mono',monospace;
+  font-size:.75rem;line-height:2;
+  display:none;
+  animation:cardIn .4s ease both;
+}
+.result-box.show{display:block;}
+.result-box.success{border-color:rgba(134,239,172,.4);}
+.result-box.error{border-color:rgba(251,113,133,.4);}
+.result-row{
+  display:flex;justify-content:space-between;
+  padding:2px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.result-row:last-child{border-bottom:none;}
+.result-label{color:var(--muted);}
+.result-val{color:var(--text);}
+.result-val.green{color:var(--mint);}
+.result-val.red{color:var(--rose);}
+.result-val.gold{color:var(--gold);}
+
+/* ── ASSET LIST ── */
+.asset-list{display:flex;flex-direction:column;gap:8px;}
+.asset-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 15px;
+  background:rgba(0,0,0,.2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  transition:all .2s;
+}
+.asset-item:hover{
+  border-color:rgba(244,114,182,.3);
+  transform:translateX(3px);
+}
+.asset-name{
+  color:var(--pink);
+  font-family:'DM Mono',monospace;
+  font-size:.82rem;
+}
+.asset-bal{
+  font-family:'DM Mono',monospace;
+  font-size:.82rem;color:var(--text);
+}
+.asset-pnl{font-family:'DM Mono',monospace;font-size:.7rem;}
+.asset-pnl.pos{color:var(--mint);}
+.asset-pnl.neg{color:var(--rose);}
+
+/* ── LOGS ── */
+.log-wrap{position:relative;}
+.log-box{
+  background:rgba(0,0,0,.25);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  height:230px;
+  overflow-y:auto;
+  font-family:'DM Mono',monospace;
+  font-size:.68rem;line-height:1.9;
+}
+.log-line{
+  color:var(--muted);
+  border-bottom:1px solid rgba(255,255,255,.025);
+  padding:2px 0;
+}
+.log-line.error{color:var(--rose);}
+.log-line.info{color:var(--lavender);}
+
+.refresh-btn{
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;padding:5px 14px;border-radius:50px;
+  border:1px solid var(--border);color:var(--muted);
+  background:transparent;cursor:pointer;margin-bottom:10px;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:all .2s;
+}
+.refresh-btn:hover{border-color:var(--pink);color:var(--pink);}
+
+/* ── SPINNER ── */
+.spinner{
+  display:inline-block;width:11px;height:11px;
+  border:2px solid rgba(244,114,182,.2);
+  border-top-color:var(--pink);
+  border-radius:50%;animation:spin .7s linear infinite;
+  margin-right:6px;vertical-align:middle;
+}
+
+.empty{
+  color:var(--muted);font-family:'DM Mono',monospace;
+  font-size:.72rem;text-align:center;padding:24px;
+  letter-spacing:.05em;
+}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;margin-top:36px;
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;color:var(--muted);letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.footer span{color:var(--pink);}
+
+/* ── FLOATER SPARKLES ── */
+.sparkle{
+  position:fixed;pointer-events:none;z-index:0;
+  font-size:.9rem;opacity:.18;
+  animation:floatSpark 8s ease-in-out infinite;
+}
+.sparkle:nth-child(1){top:8%;left:5%;animation-delay:0s;}
+.sparkle:nth-child(2){top:15%;right:8%;animation-delay:2s;font-size:.7rem;}
+.sparkle:nth-child(3){top:55%;left:3%;animation-delay:4s;font-size:1.1rem;}
+.sparkle:nth-child(4){top:70%;right:5%;animation-delay:1s;}
+.sparkle:nth-child(5){top:35%;right:2%;animation-delay:3s;font-size:.75rem;}
+@keyframes floatSpark{
+  0%,100%{transform:translateY(0) rotate(0);opacity:.15;}
+  50%{transform:translateY(-18px) rotate(20deg);opacity:.28;}
+}
+</style>
+</head>
+<body>
+
+<!-- sakura petals -->
+<canvas id="sakura"></canvas>
+
+<!-- floating sparkles -->
+<span class="sparkle">✦</span>
+<span class="sparkle">✿</span>
+<span class="sparkle">⋆</span>
+<span class="sparkle">✦</span>
+<span class="sparkle">✿</span>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-wrap">
+      <span class="logo-icon">🌸</span>
+      <div class="logo">Trading Bot</div>
+    </div>
+    <div class="sub">✦ Binance Futures Testnet · USDT-M ✦</div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="status-pill" id="ping-pill" onclick="doPing()">🌸 Check Connection</div>
+    <div class="status-pill" onclick="loadAccount()">💰 Refresh Balance</div>
+    <div class="status-pill" onclick="loadLogs()">📋 Refresh Logs</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- ORDER FORM -->
+    <div class="card" style="animation-delay:.05s">
+      <div class="card-title">🌷 Place Order</div>
+
+      <div class="field">
+        <label>Symbol</label>
+        <select id="symbol">
+          <option>BTCUSDT</option><option>ETHUSDT</option>
+          <option>BNBUSDT</option><option>SOLUSDT</option>
+          <option>XRPUSDT</option><option>DOGEUSDT</option>
+          <option>ADAUSDT</option><option>LTCUSDT</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Side</label>
+        <div class="side-toggle">
+          <button class="side-btn buy active" id="btn-buy"  onclick="setSide('BUY')">▲ Buy</button>
+          <button class="side-btn sell"       id="btn-sell" onclick="setSide('SELL')">▼ Sell</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Order Type</label>
+        <select id="order-type" onchange="onTypeChange()">
+          <option value="MARKET">Market</option>
+          <option value="LIMIT">Limit</option>
+          <option value="STOP_MARKET">Stop Market</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Quantity</label>
+        <input type="number" id="quantity" placeholder="e.g. 0.01" step="0.001" min="0"/>
+      </div>
+
+      <div class="field" id="price-field" style="display:none">
+        <label>Limit Price (USDT)</label>
+        <input type="number" id="price" placeholder="e.g. 95000" step="0.01" min="0"/>
+      </div>
+
+      <div class="field" id="stop-field" style="display:none">
+        <label>Stop Price (USDT)</label>
+        <input type="number" id="stop-price" placeholder="e.g. 94000" step="0.01" min="0"/>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="placeOrder()">
+        🌸 Place Order 🌸
+      </button>
+
+      <div class="result-box" id="result-box">
+        <div id="result-content"></div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT BALANCES -->
+    <div class="card" style="animation-delay:.12s">
+      <div class="card-title">💼 Account Balances</div>
+      <div class="asset-list" id="asset-list">
+        <div class="empty">Click "Refresh Balance" to load ✿</div>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div class="card full" style="animation-delay:.18s">
+      <div class="card-title">📋 Live Logs</div>
+      <button class="refresh-btn" onclick="loadLogs()">⟳ Refresh</button>
+      <div class="log-box" id="log-box">
+        <div class="empty">No logs loaded yet ✿</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    built with 🌸 by <span>kisu</span> · quantumsenpai · © 2025 · Binance Futures Testnet
+  </div>
+</div>
+
+<script>
+// ── SAKURA PARTICLES ──
+(function(){
+  const cv = document.getElementById('sakura');
+  const cx = cv.getContext('2d');
+  let petals = [];
+  function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function spawn(){
+    petals.push({
+      x: Math.random()*innerWidth,
+      y: -16,
+      s: Math.random()*8+4,
+      spd: Math.random()*1.2+.4,
+      drift: (Math.random()-.5)*1,
+      rot: Math.random()*Math.PI*2,
+      rs: (Math.random()-.5)*.05,
+      op: Math.random()*.45+.2,
+      hue: Math.random()*25+330,
+    });
+  }
+  function frame(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    if(Math.random()<.1) spawn();
+    petals = petals.filter(p=>p.y<cv.height+20);
+    petals.forEach(p=>{
+      p.y+=p.spd; p.x+=p.drift+Math.sin(p.y*.015)*.4; p.rot+=p.rs;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot);
+      cx.globalAlpha=p.op;
+      cx.fillStyle=`hsl(${p.hue},85%,80%)`;
+      cx.beginPath(); cx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2); cx.fill();
+      cx.restore();
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// ── TRADING BOT LOGIC (unchanged) ──
+let selectedSide = 'BUY';
+
+function setSide(side){
+  selectedSide = side;
+  document.getElementById('btn-buy').classList.toggle('active', side==='BUY');
+  document.getElementById('btn-sell').classList.toggle('active', side==='SELL');
+}
+
+function onTypeChange(){
+  const t = document.getElementById('order-type').value;
+  document.getElementById('price-field').style.display  = t==='LIMIT'       ? 'block' : 'none';
+  document.getElementById('stop-field').style.display   = t==='STOP_MARKET' ? 'block' : 'none';
+}
+
+async function doPing(){
+  const pill = document.getElementById('ping-pill');
+  pill.textContent = '⟳ Checking...';
+  pill.className   = 'status-pill';
+  try {
+    const res = await fetch('/api/ping').then(r=>r.json());
+    if(res.status === 'ok'){
+      pill.textContent = '✿ Connected!';
+      pill.className   = 'status-pill connected';
+    } else {
+      pill.textContent = '✗ Disconnected';
+      pill.className   = 'status-pill disconnected';
+    }
+  } catch {
+    pill.textContent = '✗ Disconnected';
+    pill.className   = 'status-pill disconnected';
+  }
+}
+
+async function loadAccount(){
+  const list = document.getElementById('asset-list');
+  list.innerHTML = '<div class="empty"><span class="spinner"></span> Loading...</div>';
+  try {
+    const res = await fetch('/api/account').then(r=>r.json());
+    if(res.status !== 'ok'){
+      list.innerHTML = `<div class="empty" style="color:var(--rose)">${res.message}</div>`;
+      return;
+    }
+    if(!res.assets.length){
+      list.innerHTML = '<div class="empty">No assets with balance ✿</div>';
+      return;
+    }
+    list.innerHTML = res.assets.map(a => `
+      <div class="asset-item">
+        <span class="asset-name">${a.asset}</span>
+        <span class="asset-bal">${a.balance.toFixed(4)}</span>
+        <span class="asset-pnl ${a.pnl>=0?'pos':'neg'}">${a.pnl>=0?'+':''}${a.pnl.toFixed(4)}</span>
+      </div>
+    `).join('');
+  } catch {
+    list.innerHTML = `<div class="empty" style="color:var(--rose)">Failed to load ✗</div>`;
+  }
+}
+
+async function placeOrder(){
+  const btn = document.getElementById('submit-btn');
+  btn.disabled  = true;
+  btn.innerHTML = '<span class="spinner"></span> Placing...';
+  const body = {
+    symbol:     document.getElementById('symbol').value,
+    side:       selectedSide,
+    order_type: document.getElementById('order-type').value,
+    quantity:   document.getElementById('quantity').value,
+    price:      document.getElementById('price').value || null,
+    stop_price: document.getElementById('stop-price').value || null,
+  };
+  try {
+    const res = await fetch('/api/order',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    }).then(r=>r.json());
+
+    const box     = document.getElementById('result-box');
+    const content = document.getElementById('result-content');
+    if(res.status === 'ok'){
+      box.className = 'result-box show success';
+      content.innerHTML = `
+        <div class="result-row"><span class="result-label">Order ID</span><span class="result-val gold">${res.orderId}</span></div>
+        <div class="result-row"><span class="result-label">Symbol</span><span class="result-val">${res.symbol}</span></div>
+        <div class="result-row"><span class="result-label">Side</span><span class="result-val ${res.side==='BUY'?'green':'red'}">${res.side}</span></div>
+        <div class="result-row"><span class="result-label">Type</span><span class="result-val">${res.type}</span></div>
+        <div class="result-row"><span class="result-label">Status</span><span class="result-val green">${res.orderStatus}</span></div>
+        <div class="result-row"><span class="result-label">Quantity</span><span class="result-val">${res.origQty}</span></div>
+        <div class="result-row"><span class="result-label">Executed</span><span class="result-val">${res.executedQty}</span></div>
+        <div class="result-row"><span class="result-label">Avg Price</span><span class="result-val gold">${res.avgPrice||'N/A'}</span></div>
+      `;
+    } else {
+      box.className = 'result-box show error';
+      content.innerHTML = `<span style="color:var(--rose)">✗ ${res.message}</span>`;
+    }
+  } catch(e) {
+    const box = document.getElementById('result-box');
+    box.className = 'result-box show error';
+    document.getElementById('result-content').innerHTML = `<span style="color:var(--rose)">✗ Request failed</span>`;
+  }
+  btn.disabled  = false;
+  btn.innerHTML = '🌸 Place Order 🌸';
+  loadLogs();
+}
+
+async function loadLogs(){
+  const box = document.getElementById('log-box');
+  try {
+    const res = await fetch('/api/logs').then(r=>r.json());
+    if(!res.logs.length){
+      box.innerHTML = '<div class="empty">No logs yet ✿</div>';
+      return;
+    }
+    box.innerHTML = res.logs.map(line => {
+      let cls = 'log-line';
+      if(line.includes('ERROR'))      cls += ' error';
+      else if(line.includes('INFO'))  cls += ' info';
+      return `<div class="${cls}">${line}</div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  } catch {
+    box.innerHTML = '<div class="empty" style="color:var(--rose)">Failed to load logs ✗</div>';
+  }
+}
+
+doPing();
+</script>
+</body>
+</html>

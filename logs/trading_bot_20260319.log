@@ -1,0 +1,41 @@
+2026-03-19 12:34:39 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:35:22 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:35:22 | DEBUG    | trading_bot.client | REQUEST  GET https://testnet.binancefuture.com/fapi/v1/ping | params: {}
+2026-03-19 12:35:23 | DEBUG    | trading_bot.client | RESPONSE 200 | body: {}
+2026-03-19 12:35:23 | INFO     | trading_bot.client | Ping successful — testnet is reachable.
+2026-03-19 12:36:00 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:36:00 | INFO     | trading_bot.orders | Order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:36:00 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:36:00 | DEBUG    | trading_bot.client | REQUEST  POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1773903960867, 'signature': '7aad6690747887d2f678695f4ed0685077d4f1e670afcdd2d19bb4b6de8c2b8c'}
+2026-03-19 12:36:02 | DEBUG    | trading_bot.client | RESPONSE 401 | body: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-03-19 12:36:02 | ERROR    | trading_bot.client | API Error -2015: Invalid API-key, IP, or permissions for action
+2026-03-19 12:36:02 | ERROR    | trading_bot.orders | Order placement failed: API Error -2015: Invalid API-key, IP, or permissions for action
+2026-03-19 12:40:45 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:40:45 | INFO     | trading_bot.orders | Order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:40:45 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:40:45 | DEBUG    | trading_bot.client | REQUEST  POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1773904245759, 'signature': '362ee33c620891625f0e5fe884795f84fe5f82991139ff915ef5304a03537128'}
+2026-03-19 12:40:57 | ERROR    | trading_bot.client | Network error: unable to reach https://testnet.binancefuture.com
+2026-03-19 12:40:57 | ERROR    | trading_bot.orders | Order placement failed: Network error: could not connect to Binance Testnet.
+2026-03-19 12:49:29 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:49:29 | DEBUG    | trading_bot.client | REQUEST  GET https://testnet.binancefuture.com/fapi/v1/ping | params: {}
+2026-03-19 12:49:40 | ERROR    | trading_bot.client | Network error: unable to reach https://testnet.binancefuture.com
+2026-03-19 12:49:44 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:49:44 | DEBUG    | trading_bot.client | REQUEST  GET https://testnet.binancefuture.com/fapi/v2/account | params: {'timestamp': 1773904784903, 'signature': '7c5ff25e34250c79024b2b0de0c50e5b4c2b7213724c0d22baeaa222f6d16402'}
+2026-03-19 12:49:46 | DEBUG    | trading_bot.client | RESPONSE 401 | body: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-03-19 12:49:46 | ERROR    | trading_bot.client | API Error -2015: Invalid API-key, IP, or permissions for action
+2026-03-19 12:49:48 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:49:48 | DEBUG    | trading_bot.client | REQUEST  GET https://testnet.binancefuture.com/fapi/v1/ping | params: {}
+2026-03-19 12:49:49 | DEBUG    | trading_bot.client | RESPONSE 200 | body: {}
+2026-03-19 12:49:49 | INFO     | trading_bot.client | Ping successful — testnet is reachable.
+2026-03-19 12:49:56 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:49:56 | INFO     | trading_bot.web | Web order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.01', 'price': None, 'stop_price': None}
+2026-03-19 12:49:56 | INFO     | trading_bot.orders | Order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:49:56 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-03-19 12:49:56 | DEBUG    | trading_bot.client | REQUEST  POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1773904796164, 'signature': '44795bc13f24f081b98952f81b74b8f90b86ed4a969861ffd243276157b27c6d'}
+2026-03-19 12:49:57 | DEBUG    | trading_bot.client | RESPONSE 401 | body: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-03-19 12:49:57 | ERROR    | trading_bot.client | API Error -2015: Invalid API-key, IP, or permissions for action
+2026-03-19 12:49:57 | ERROR    | trading_bot.orders | Order placement failed: API Error -2015: Invalid API-key, IP, or permissions for action
+2026-03-19 12:56:02 | DEBUG    | trading_bot.client | BinanceClient initialized with testnet: https://testnet.binancefuture.com
+2026-03-19 12:56:02 | DEBUG    | trading_bot.client | REQUEST  GET https://testnet.binancefuture.com/fapi/v1/ping | params: {}
+2026-03-19 12:56:03 | DEBUG    | trading_bot.client | RESPONSE 200 | body: {}
+2026-03-19 12:56:03 | INFO     | trading_bot.client | Ping successful — testnet is reachable.
